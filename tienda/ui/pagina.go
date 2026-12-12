@@ -9,12 +9,24 @@ import (
 
 var pagina = template.Must(template.New("p").Parse(`<!doctype html>
 <meta charset="utf-8"><title>Tienda de la esquina</title>
-<style>body{font-family:sans-serif;max-width:760px;margin:auto;padding:16px}
-input{width:110px;margin:2px}pre{background:#eee;color:#000;padding:8px}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{font-family:"Segoe UI",sans-serif;background:#f3f5f4;color:#1f2a24;max-width:820px;margin:auto;padding:24px 16px}
+h1{background:#1f6f50;color:#fff;margin:0 0 20px;padding:18px 20px;border-radius:10px;font-size:24px}
+h2{margin:0 0 12px;font-size:17px;color:#1f6f50}
+section{background:#fff;border:1px solid #dde3e0;border-radius:10px;padding:18px 20px;margin-bottom:16px}
+input{font:inherit;width:140px;margin:3px;padding:7px 10px;border:1px solid #c5cec9;border-radius:6px}
+input:focus{outline:2px solid #1f6f50;border-color:transparent}
+input[type=checkbox]{width:auto}
+button{font:inherit;margin:6px 3px;padding:8px 16px;background:#1f6f50;color:#fff;border:0;border-radius:6px;cursor:pointer}
+button:hover{background:#185a40}
+pre{font-family:Consolas,monospace;background:#eef4f1;border-left:4px solid #1f6f50;padding:10px 14px;border-radius:6px;white-space:pre-wrap}
+</style>
 <h1>Tienda de la esquina</h1>
 {{if .Msg}}<pre>{{.Msg}}</pre>{{end}}
 
-<h2>Nuevo artículo</h2>
+<section><h2>Nuevo artículo</h2>
 <form method="post" action="/articulo">
 <input name="codigo" placeholder="Código" required>
 <input name="nombre" placeholder="Nombre" required>
@@ -22,7 +34,9 @@ input{width:110px;margin:2px}pre{background:#eee;color:#000;padding:8px}</style>
 <label><input type="checkbox" name="perecedero" style="width:auto">Perecedero</label>
 <button>Registrar</button></form>
 
-<h2>Pedido recibido</h2>
+</section>
+
+<section><h2>Pedido recibido</h2>
 <form method="post" action="/pedido">
 {{range .Filas}}<div><input name="codigo" placeholder="Código">
 <input name="cantidad" placeholder="Cantidad">
@@ -31,13 +45,17 @@ input{width:110px;margin:2px}pre{background:#eee;color:#000;padding:8px}</style>
 <input name="vence" type="date"></div>{{end}}
 <button>Registrar pedido</button></form>
 
-<h2>Venta</h2>
+</section>
+
+<section><h2>Venta</h2>
 <form method="post" action="/venta">
 {{range .Filas}}<div><input name="codigo" placeholder="Código">
 <input name="cantidad" placeholder="Cantidad"></div>{{end}}
 <button>Registrar venta</button></form>
 
-<h2>Consultas</h2>
+</section>
+
+<section><h2>Consultas</h2>
 <form>
 <input name="periodo" placeholder="2026-12 o día" title="Vacío = todo">
 <button name="ver" value="ventas">Total y más vendido</button><br>
@@ -46,8 +64,11 @@ input{width:110px;margin:2px}pre{background:#eee;color:#000;padding:8px}</style>
 <button name="ver" value="ganancia">Ganancia</button></form>
 {{if .Consulta}}<pre>{{.Consulta}}</pre>{{end}}
 
-<h2>Inventario</h2>
-<pre>{{.Inventario}}</pre>`))
+</section>
+
+<section><h2>Inventario</h2>
+<pre>{{.Inventario}}</pre>
+</section>`))
 
 func (s *servidor) inicio(w http.ResponseWriter, r *http.Request) {
 	s.mu.Lock()
