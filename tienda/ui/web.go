@@ -49,6 +49,10 @@ func (s *servidor) accion(f func(*http.Request) (string, error)) http.HandlerFun
 		}
 		if err != nil {
 			msg = "Error: " + err.Error()
+			// deshace lo que quedó a medias: vuelve a lo último guardado
+			if anterior, e := datos.Cargar(s.archivo); e == nil {
+				s.t = anterior
+			}
 		}
 		http.Redirect(w, r, "/?msg="+url.QueryEscape(msg), http.StatusSeeOther)
 	}
